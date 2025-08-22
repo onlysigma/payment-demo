@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Document</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --primary: #6C63FF;
+  --primary-dark: #564FD1;
+  --primary-light: #E0DEFF;
+  --primary-extra-light: #F5F4FF;
+  --light-gray: #E2E8F0;
+  --gray: #94A3B8;
+  --dark-gray: #64748B;
+  --white: #FFFFFF;
+  --black: #1E293B;
+  --danger: #FF6584;
+  --success: #42E2B8;
+  --success-dark: #2BC4A3;
+  --warning: #F59E0B;
+  --warning-dark: #DD8E09;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --shadow: 0 10px 30px rgba(108, 99, 255, 0.1);
+  --shadow-lg: 0 15px 40px rgba(108, 99, 255, 0.15);
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --gradient: linear-gradient(135deg, #6C63FF 0%, #8B85FF 100%);
+  
+  /* Light mode variables */
+  --bg-color: #F8FAFC;
+  --card-color: #FFFFFF;
+  --text-color: #1E293B;
+  --text-light: #64748B;
+  --border-color: #E2E8F0;
+
+  /* Dark mode variables */
+  --bg-color-dark: #1a1a2e;
+  --card-color-dark: #16213e;
+  --text-color-dark: #e6e6e6;
+  --text-light-dark: #a0a0a0;
+  --border-color-dark: #2d3748;
+}
+
+/* Add dark theme class */
+body.dark-theme {
+  --bg-color: var(--bg-color-dark);
+  --card-color: var(--card-color-dark);
+  --text-color: var(--text-color-dark);
+  --text-light: var(--text-light-dark);
+  --border-color: var(--border-color-dark);
+}
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+.theme-toggle {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background: var(--gradient);
+  color: white;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  z-index: 100;
+  transition: var(--transition);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.theme-toggle i {
+  font-size: 20px;
+}
+body { 
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+  background-color: var(--bg-color); 
+  color: var(--text-color); 
+  min-height: 100vh; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.navbar {
+  width: 100%;
+  background-color: var(--card-color);
+  box-shadow: var(--shadow);
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.logo img {
+  height: 60px;
+  width: 110px;
+  object-fit: contain;
+}
+
+.logo:hover {
+  opacity: 0.9;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: var(--transition);
+  position: relative;
+  padding: 8px 0;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-contact {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.phone-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.phone-link:hover {
+  color: var(--primary);
+}
+
+.whatsapp-nav {
+  background: var(--gradient);
+  color: white;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+}
+
+.whatsapp-nav:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+}
+
+/* Main Container */
+.main-container {
+  width: 100%;
+  margin-top: 80px;
+  padding: 40px 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+
+.container { 
+  max-width: 1200px; 
+  width: 100%; 
+  background: var(--card-color); 
+  border-radius: var(--radius-lg); 
+  box-shadow: var(--shadow-lg); 
+  padding: 50px; 
+  margin: 20px 0;
+  transition: var(--transition);
+  border: 1px solid var(--border-color);
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Premium Search Section */
+.search-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--card-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 50px;
+  margin-bottom: 40px;
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.search-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--gradient);
+}
+
+h2 { 
+  color: var(--primary); 
+  margin-bottom: 32px; 
+  font-size: 32px; 
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+h3 {
+  font-size: 24px;
+  margin-bottom: 24px;
+  color: var(--text-color);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.input-group { 
+  margin-bottom: 32px; 
+  position: relative;
+}
+
+label { 
+  display: block; 
+  margin-bottom: 12px; 
+  font-weight: 600;
+  color: var(--text-light);
+  font-size: 15px;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray);
+}
+
+input { 
+  width: 100%; 
+  padding: 16px 16px 16px 48px; 
+  border: 1px solid var(--border-color); 
+  border-radius: var(--radius-sm); 
+  font-size: 16px;
+  transition: var(--transition);
+  background-color: var(--card-color);
+  color: var(--text-color);
+  font-family: 'Inter', sans-serif;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.button { 
+  padding: 16px 32px; 
+  border-radius: var(--radius-sm); 
+  font-weight: 600; 
+  cursor: pointer; 
+  text-decoration: none; 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 10px; 
+  width: 100%;
+  border: none; 
+  justify-content: center; 
+  background: var(--gradient); 
+  color: var(--white);
+  font-size: 16px;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button-secondary {
+  background-color: var(--card-color);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  box-shadow: none;
+}
+
+.button-secondary:hover {
+  background-color: var(--primary-extra-light);
+  box-shadow: 0 4px 10px rgba(108, 99, 255, 0.1);
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.record-box { 
+  margin-top: 40px; 
+  display: none; 
+  animation: fadeIn 0.6s ease-out;
+}
+
+.record-item { 
+  margin-bottom: 20px; 
+  display: flex; 
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-label { 
+  font-weight: 600; 
+  min-width: 180px; 
+  color: var(--text-light);
+  font-size: 15px;
+}
+
+.record-value {
+  flex: 1;
+  min-width: 200px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.status-badge { 
+  padding: 8px 16px; 
+  border-radius: 20px; 
+  font-weight: 600; 
+  font-size: 14px; 
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-badge i {
+  font-size: 14px;
+}
+
+.status-pending { 
+  background-color: rgba(245, 158, 11, 0.1); 
+  color: var(--warning-dark); 
+}
+
+.status-approved { 
+  background-color: rgba(66, 226, 184, 0.1); 
+  color: var(--success-dark); 
+}
+
+.status-rejected { 
+  background-color: rgba(255, 101, 132, 0.1); 
+  color: var(--danger); 
+}
+
+.student-photo { 
+  width: 120px; 
+  height: 120px; 
+  border-radius: 50%; 
+  object-fit: cover; 
+  display: block; 
+  margin: 0 auto 32px; 
+  border: 6px solid var(--primary-light);
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.15);
+}
+
+.error { 
+  color: var(--danger); 
+  margin-top: 24px; 
+  padding: 18px; 
+  background-color: rgba(255,101,132,0.08); 
+  border-radius: var(--radius-sm); 
+  display: none; 
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 101, 132, 0.2);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.loading { 
+  display: none; 
+  justify-content: center; 
+  align-items: center; 
+  padding: 30px 0; 
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.loading-text {
+  font-weight: 500;
+  color: var(--text-light);
+}
+
+.spinner { 
+  width: 32px; 
+  height: 32px; 
+  border: 4px solid rgba(108,99,255,0.1); 
+  border-top-color: var(--primary); 
+  border-radius: 50%; 
+  animation: spin 1s linear infinite; 
+}
+
+.payment-methods { 
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--border-color);
+}
+
+.payment-methods p {
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--text-light);
+  font-size: 15px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  background-color: var(--card-color);
+}
+
+.payment-option:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(108, 99, 255, 0.1);
+}
+
+.payment-option input {
+  width: auto;
+  margin-right: 16px;
+  accent-color: var(--primary);
+}
+
+.payment-icon {
+  margin-right: 16px;
+  color: var(--primary);
+  font-size: 24px;
+  width: 24px;
+  text-align: center;
+}
+
+.payment-label {
+  font-weight: 500;
+  flex: 1;
+  color: var(--text-color);
+}
+
+.payment-details {
+  margin-top: 20px;
+  padding: 24px;
+  background: var(--primary-extra-light);
+  border-radius: var(--radius-sm);
+  display: none;
+  border: 1px solid var(--border-color);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.bank-details {
+  background: var(--card-color);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.bank-details h4 {
+  margin-bottom: 16px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.bank-details p {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-color);
+}
+
+.bank-details strong {
+  min-width: 140px;
+  display: inline-block;
+  color: var(--text-light);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.qr-container {
+  text-align: center;
+  margin: 24px 0;
+  display: none;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.qr-code {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 16px;
+  background: var(--white);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.qr-code img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.application-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.application-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 30px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  background-color: var(--card-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.application-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--gradient);
+}
+
+.application-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(108, 99, 255, 0.15);
+}
+
+.application-card h3 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: var(--primary);
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.application-card h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--gradient);
+  border-radius: 3px;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background: var(--gradient);
+  color: white;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  z-index: 100;
+  transition: var(--transition);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.theme-toggle i {
+  font-size: 20px;
+}
+
+.hide-payment-btn {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+.hide-payment-btn:hover {
+  background: #b71c1c;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--gradient);
+  color: white;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3);
+  z-index: 100;
+  transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 15px 40px rgba(108, 99, 255, 0.4);
+}
+
+.payment-steps {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--primary-extra-light);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  animation: fadeIn 0.6s ease-out;
+}
+
+.payment-steps h5 {
+  margin-bottom: 16px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.payment-steps ol {
+  padding-left: 24px;
+}
+
+.payment-steps li {
+  margin-bottom: 12px;
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+.psid-box {
+  background: var(--primary-light);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  margin: 16px 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--primary-dark);
+  border: 1px dashed var(--primary);
+  transition: all 0.3s ease;
+  display: none;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.copy-btn {
+  background: var(--gradient);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-top: 12px;
+  font-size: 14px;
+  transition: var(--transition);
+  box-shadow: 0 4px 10px rgba(108, 99, 255, 0.2);
+}
+
+.copy-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(108, 99, 255, 0.3);
+}
+/* Add these styles to your existing CSS */
+.fee-section {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px dashed var(--border-color);
+  width: 100%;
+}
+
+.payment-history {
+  margin-top: 20px;
+  padding: 20px;
+  background: var(--primary-extra-light);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.payment-history h4 {
+  margin-bottom: 15px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.payment-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+  align-items: center;
+}
+
+.payment-item:last-child {
+  border-bottom: none;
+}
+
+.payment-date {
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.payment-amount {
+  font-weight: 600;
+  color: var(--success-dark);
+}
+
+.payment-month {
+  color: var(--text-color);
+}
+
+/* Receipt download button */
+.download-receipt {
+  background: var(--gradient);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 2px 8px rgba(108, 99, 255, 0.2);
+}
+
+.download-receipt:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+}
+.feelogo{
+  width: 10rem;
+}
+
+/* Modal styles */
+
+/* Modal styles */
+.modal {
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background-color: var(--card-color);
+  margin: auto;
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh; /* Reduced height */
+  overflow-y: auto; /* Added scrollbar */
+  position: relative;
+  animation: modalFadeIn 0.3s;
+}
+
+/* Month selector with scroll */
+.month-list {
+  max-height: 150px; /* Reduced height */
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+/* Payment details with scroll */
+#modal-payment-details {
+  max-height: 250px; /* Reduced height */
+  overflow-y: auto;
+}
+
+/* Compact styling for modal elements */
+.modal-content h3 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.month-header {
+  padding: 12px;
+  font-size: 14px;
+}
+
+.month-item {
+  padding: 10px 15px;
+}
+
+.payment-option {
+  padding: 12px 15px;
+}
+
+.bank-details {
+  padding: 15px;
+}
+
+.payment-steps {
+  padding: 15px;
+}
+
+.modal-buttons {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+}
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--text-color);
+}
+
+.payment-summary {
+  margin: 20px 0;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+  margin-top: 25px;
+}
+
+.modal-buttons .button {
+  width: auto;
+}
+
+/* Status colors for fee payment */
+.status-paid { 
+  background-color: rgba(66, 226, 184, 0.1); 
+  color: var(--success-dark); 
+}
+
+.status-overdue { 
+  background-color: rgba(255, 101, 132, 0.1); 
+  color: var(--danger); 
+}
+
+.status-pending { 
+  background-color: rgba(245, 158, 11, 0.1); 
+  color: var(--warning-dark); 
+}
+
+.psid-toggle {
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  margin-top: 12px;
+  font-size: 15px;
+  transition: var(--transition);
+}
+
+.psid-toggle:hover {
+  color: var(--primary-dark);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Status ribbon */
+.status-ribbon {
+  position: absolute;
+  top: 15px;
+  right: -15px;
+  padding: 8px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  z-index: 1;
+  transform: rotate(45deg);
+  right: -30px;
+  width: 120px;
+  text-align: center;
+}
+
+.status-ribbon.paid {
+  background-color: var(--success);
+}
+
+.status-ribbon.pending {
+  background-color: var(--warning);
+}
+
+.status-ribbon.rejected {
+  background-color: var(--danger);
+}
+
+/* Tooltip */
+.tooltip {
+  position: relative;
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--gray);
+  cursor: pointer;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 200px;
+  background-color: var(--card-color);
+  color: var(--text-color);
+  text-align: center;
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-weight: normal;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* New styles for multi-month payment */
+.month-selector {
+  margin: 20px 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.month-header {
+  background-color: var(--primary-extra-light);
+  padding: 15px;
+  font-weight: 600;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.month-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.month-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.2s;
+}
+
+.month-item:last-child {
+  border-bottom: none;
+}
+.status-ribbon.unpaid {
+  background-color: #dc3545; /* Red color for unpaid */
+}
+
+.month-item:hover {
+  background-color: var(--primary-extra-light);
+}
+
+.month-item input {
+  margin-right: 12px;
+  width: auto;
+}
+
+.month-item label {
+  flex: 1;
+  margin-bottom: 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.month-name {
+  font-weight: 500;
+}
+
+.month-amount {
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.total-amount {
+  background-color: var(--primary-extra-light);
+  padding: 15px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .container {
+    padding: 40px;
+  }
+  
+  .search-section {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 16px 5%;
+    flex-direction: row;
+    gap: 0;
+  }
+  
+  .nav-links {
+    display: none;
+  }
+  
+  .application-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .container {
+    padding: 32px;
+    border-radius: var(--radius);
+  }
+  
+  .search-section {
+    padding: 32px;
+    border-radius: var(--radius);
+  }
+  
+  h2 {
+    font-size: 28px;
+  }
+  
+  .theme-toggle, .whatsapp-float {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 24px;
+  }
+  
+  .search-section {
+    padding: 24px;
+  }
+  
+  h2 {
+    font-size: 24px;
+  }
+  
+  .record-item {
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .record-label {
+    min-width: 100%;
+  }
+  
+  .modal-content {
+    padding: 20px;
+    width: 95%;
+  }
+  
+  .payment-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .download-receipt {
+    align-self: flex-end;
+  }
+}
+</style>
+</head>
+<body>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <nav class="navbar">
+    <button class="theme-toggle" id="themeToggle">
+  <i class="fas fa-moon"></i>
+</button>
+  <a href="#" class="logo">
+    <img src="data:image/png;base64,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" alt="Logo">
+  </a>
+  <div class="nav-links">
+    <a href="#"><i class="fas fa-home"></i> Home</a>
+    <a href="#"><i class="fas fa-book-open"></i> Courses</a>
+    <a href="#"><i class="fas fa-info-circle"></i> About</a>
+    <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+  </div>
+  <div class="nav-contact">
+    <a href="https://wa.me/923010809852" class="whatsapp-nav" target="_blank">
+      <i class="fab fa-whatsapp"></i> WhatsApp Help
+    </a>
+  </div>
+</nav>
+
+<a href="https://wa.me/923010809852" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<div class="main-container">
+  <div class="search-section">
+    <h2>Payment Status Portal</h2>
+    <div class="input-group">
+      <label for="cnic">
+        <i class="fas fa-id-card"></i> CNIC Number
+        <span class="tooltip">
+          <i class="fas fa-info-circle"></i>
+          <span class="tooltiptext">Enter your 13-digit CNIC without dashes (e.g., 4220112345678)</span>
+        </span>
+      </label>
+      <div class="input-wrapper">
+        <i class="fas fa-id-card input-icon"></i>
+        <input type="text" id="cnic" placeholder="Enter 13-digit CNIC or 3-4 digits for testing" inputmode="numeric" maxlength="13">
+      </div>
+    </div>
+    <div class="button-group">
+      <button onclick="checkRecord()" class="button">
+        <i class="fas fa-search"></i> Check Application Status
+      </button>
+    </div>
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <div class="loading-text">Fetching your application details...</div>
+    </div>
+    <div id="error" class="error">
+      <i class="fas fa-exclamation-circle"></i> <span id="error-message"></span>
+    </div>
+  </div>
+
+  <div class="container" id="resultsContainer" style="display: none;">
+    <h2>Application Details</h2>
+    <div id="result" class="record-box"></div>
+  </div>
+</div>
+
+<!-- Fee Payment Modal -->
+<div id="fee-payment-modal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h3>Pay Monthly Fee</h3>
+    
+    <div class="month-selector">
+      <div class="month-header">
+        <i class="fas fa-calendar-alt"></i> Select Months to Pay
+      </div>
+      <div class="month-list" id="month-list">
+        <!-- Months will be populated here -->
+      </div>
+      <div class="total-amount">
+        <span>Total Amount:</span>
+        <span id="modal-total-amount">Rs. 0</span>
+      </div>
+    </div>
+    
+    <div class="payment-methods" id="modal-payment-methods" style="display: none;">
+      <p>Select your payment method:</p>
+      
+      <label class="payment-option">
+        <input type="radio" name="payment-method" value="easypaisa">
+        <i class="fas fa-mobile-alt payment-icon"></i>
+        <span class="payment-label">EasyPaisa Mobile Account</span>
+      </label>
+      
+      <label class="payment-option">
+        <input type="radio" name="payment-method" value="jazzcash">
+        <i class="fas fa-wallet payment-icon"></i>
+        <span class="payment-label">JazzCash Wallet</span>
+      </label>
+      
+      <label class="payment-option">
+        <input type="radio" name="payment-method" value="bank">
+        <i class="fas fa-university payment-icon"></i>
+        <span class="payment-label">Bank Transfer (AlFalah, etc.)</span>
+      </label>
+      
+      <div id="modal-payment-details" class="payment-details" style="display:none;">
+        <div class="bank-details">
+          <h4><i class="fas fa-landmark"></i> Payment Details</h4>
+          <p>Please select a payment method above</p>
+        </div>
+        
+        <div class="payment-steps" id="modal-payment-steps" style="display:none;">
+          <h5><i class="fas fa-list-ol"></i> Payment Instructions</h5>
+          <ol id="modal-instructions"></ol>
+          <p><i class="fas fa-exclamation-circle"></i> <span id="modal-note"></span></p>
+        </div>
+        
+        <button class="psid-toggle" onclick="togglePsidDisplay('modal-psid')">
+          <i class="fas fa-eye"></i> Show Payment Reference (PSOID)
+        </button>
+        
+        <div class="psid-box" id="modal-psid">
+          <div>Your Payment Reference (PSOID)</div>
+          <div style="font-size: 18px; margin: 8px 0;" id="modal-psid-value"></div>
+          <button class="copy-btn" onclick="copyToClipboard(document.getElementById('modal-psid-value').textContent)">
+            <i class="fas fa-copy"></i> Copy PSOID
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="modal-buttons">
+      <button onclick="processFeePayment()" class="button" id="modal-confirm-btn" disabled>
+        <i class="fas fa-check"></i> Confirm Payment
+      </button>
+      <button onclick="closeModal()" class="button button-secondary">
+        <i class="fas fa-times"></i> Cancel
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const supabaseUrl = 'https://xzypzkjqjcabioedvmzr.supabase.co'; 
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6eXB6a2pxamNhYmlvZWR2bXpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMxOTYzOTcsImV4cCI6MjA2ODc3MjM5N30.5Ic571hDQ8iYDfnKg9WCxLTX7VUoLwXxQ967PrRYYW4'; 
+const client = supabase.createClient(supabaseUrl, supabaseKey);
+// Theme toggle functionality
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = themeToggle.querySelector('i');
+
+// Check for saved theme preference or respect OS preference
+const savedTheme = localStorage.getItem('theme');
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+// Set initial theme
+if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+  document.body.classList.add('dark-theme');
+  themeIcon.classList.remove('fa-moon');
+  themeIcon.classList.add('fa-sun');
+}
+
+// Toggle theme function
+themeToggle.addEventListener('click', () => {
+  document.body.classList.toggle('dark-theme');
+  
+  if (document.body.classList.contains('dark-theme')) {
+    localStorage.setItem('theme', 'dark');
+    themeIcon.classList.remove('fa-moon');
+    themeIcon.classList.add('fa-sun');
+  } else {
+    localStorage.setItem('theme', 'light');
+    themeIcon.classList.remove('fa-sun');
+    themeIcon.classList.add('fa-moon');
+  }
+});
+// Fee structure configuration - Course-wise fees
+const FEE_CONFIG = {
+  courses: {
+    'digital_marketing': 5000,
+    'web_development': 6000,
+    'Graphic_designing': 4500,
+    'Data science': 7000,
+    'other': 5000 // Default fee for any other course
+  },
+  
+  // Function to get fee for a specific course
+  getMonthlyFee: function(courseName) {
+    // Convert course name to lowercase for case-insensitive matching
+    const courseKey = courseName ? courseName.toLowerCase().replace(/\s+/g, '_') : 'other';
+    
+    // Find matching course fee
+    for (const [key, fee] of Object.entries(this.courses)) {
+      if (courseKey.includes(key)) {
+        return fee;
+      }
+    }
+    
+    // Return default fee if no match found
+    return this.courses.other;
+  }
+}
+
+// PSOID Generation
+async function generatePSOID() {
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let letterPart = '';
+  
+  // 4 random letters generate karein
+  for (let i = 0; i < 4; i++) {
+    letterPart += letters.charAt(Math.floor(Math.random() * letters.length));
+  }
+  
+  try {
+    // Students table se last PSOID nikalein
+    const { data: studentsData, error } = await client
+      .from('students')
+      .select('psoid')
+      .not('psoid', 'is', null)
+      .order('created_at', { ascending: false })
+      .limit(1);
+    
+    let sequentialNumber = 1000;
+    
+    if (!error && studentsData && studentsData.length > 0 && studentsData[0].psoid) {
+      // Last PSOID se number nikalte hain
+      const lastPSOID = studentsData[0].psoid;
+      const parts = lastPSOID.split('-');
+      
+      if (parts.length === 2) {
+        const lastNumber = parseInt(parts[1]);
+        
+        if (!isNaN(lastNumber)) {
+          sequentialNumber = lastNumber + 1;
+        }
+      }
+    }
+    
+    return letterPart + '-' + sequentialNumber;
+  } catch (error) {
+    console.error('Error generating PSOID:', error);
+    // Fallback method agar error aaye
+    if (typeof generatePSOID.lastNumber === 'undefined') {
+      generatePSOID.lastNumber = 1000;
+    } else {
+      generatePSOID.lastNumber += 1;
+    }
+    return letterPart + '-' + generatePSOID.lastNumber;
+  }
+}
+
+// Fake bank accounts data with PSOID and detailed instructions
+const bankAccounts = {
+  easypaisa: {
+    name: "EasyPaisa Mobile Account",
+    accountNumber: "0312 3456789",
+    accountName: "EDUCATION FEE COLLECTION",
+    instructions: [
+      "Open EasyPaisa mobile app or visit an EasyPaisa shop",
+      "Select 'Send Money' option",
+      "Enter our mobile number: 0312 3456789",
+      "Enter the exact amount as shown",
+      "Enter the PSOID in the reference/message field",
+      "Complete the transaction and save the receipt"
+    ],
+    note: "Make sure to enter the PSOID exactly as shown in the reference field."
+  },
+  jazzcash: {
+    name: "JazzCash Wallet",
+    accountNumber: "0345 6789012",
+    accountName: "EDUCATION FEE COLLECTION",
+    instructions: [
+      "Open JazzCash app or visit a JazzCash agent",
+      "Select 'Send Money' option",
+      "Enter our mobile number: 0345 6789012",
+      "Enter the exact amount as shown",
+      "Enter the PSOID in the reference/message field",
+      "Complete the transaction and save the receipt"
+    ],
+    note: "The PSOID must be entered correctly for payment verification."
+  },
+  bank: {
+    name: "Bank AlFalah Limited",
+    accountNumber: "1234 5678 9012 3456",
+    accountName: "EDUCATION FEE COLLECTION",
+    iban: "PK36ALFH1234567890123456",
+    branch: "Main Branch, Karachi",
+    instructions: [
+      "Visit your bank branch, ATM or use online banking",
+      "Select 'Funds Transfer' option",
+      "Enter our account details as shown",
+      "Enter the exact amount as shown",
+      "Enter the PSOID in the reference/message field",
+      "Complete the transaction and save the receipt"
+    ],
+    note: "For online transfers, use the PSOID as the payment reference."
+  }
+};
+
+
+// Function to check if fee should be marked as unpaid (after 5th of month)
+function shouldMarkUnpaid() {
+  const now = new Date();
+  const currentDate = now.getDate();
+  
+  // If it's after the 5th of the month, mark as unpaid
+  return currentDate > 5;
+}
+
+// Update the checkCurrentPaymentStatus function
+function checkCurrentPaymentStatus(studentRecord) {
+  const now = new Date();
+  const currentMonth = now.getMonth();
+  const currentYear = now.getFullYear();
+  
+  const paymentHistory = studentRecord.fee_payments || [];
+  const currentMonthPaid = paymentHistory.some(payment => {
+    const paymentDate = new Date(payment.date);
+    return paymentDate.getMonth() === currentMonth && 
+           paymentDate.getFullYear() === currentYear;
+  });
+  
+  // If it's after the 5th and not paid, mark as unpaid
+  if (shouldMarkUnpaid() && !currentMonthPaid) {
+    return 'unpaid'; // This should be 'unpaid' not 'unpaid'
+  }
+  
+  return currentMonthPaid ? 'paid' : 'pending';
+}
+// Function to calculate unpaid months - UPDATE THIS FUNCTION
+function calculateUnpaidMonths(studentRecord) {
+  const now = new Date();
+  const currentMonth = now.getMonth();
+  const currentYear = now.getFullYear();
+  
+  // Get the payment records for this student
+  const paymentHistory = studentRecord.fee_payments || [];
+  
+  // Get course-specific monthly fee
+  const monthlyFee = FEE_CONFIG.getMonthlyFee(studentRecord.course);
+  
+  // Generate list of all months from admission to current month
+  const admissionDate = new Date(studentRecord.admission_date || studentRecord.created_at || '2023-01-01');
+  const admissionMonth = admissionDate.getMonth();
+  const admissionYear = admissionDate.getFullYear();
+  
+  const unpaidMonths = [];
+  
+  // Iterate through each month from admission to current month
+  for (let year = admissionYear; year <= currentYear; year++) {
+    const startMonth = (year === admissionYear) ? admissionMonth : 0;
+    const endMonth = (year === currentYear) ? currentMonth : 11;
+    
+    for (let month = startMonth; month <= endMonth; month++) {
+      // Check if this month has been paid
+      const isPaid = paymentHistory.some(payment => {
+        const paymentDate = new Date(payment.date);
+        return paymentDate.getMonth() === month && 
+               paymentDate.getFullYear() === year;
+      });
+      
+      if (!isPaid) {
+        unpaidMonths.push({
+          month,
+          year,
+          amount: monthlyFee
+        });
+      }
+    }
+  }
+  
+  return unpaidMonths;
+}
+
+
+
+// Function to display fee information
+
+// Function to display fee information - UPDATE THIS FUNCTION
+function displayFeeInformation(unpaidMonths, containerId) {
+  const feeSection = document.getElementById(containerId);
+  if (!feeSection) return;
+  
+  const index = parseInt(containerId.split('-')[1]);
+  const studentRecord = window.currentStudentRecords[index];
+  const currentStatus = checkCurrentPaymentStatus(studentRecord);
+  
+  // Get course-specific monthly fee
+  const monthlyFee = FEE_CONFIG.getMonthlyFee(studentRecord.course);
+  
+  let html = `
+    <div class="fee-section">
+      <h4><i class="fas fa-money-bill-wave"></i> Fee Details</h4>
+      
+      <div class="record-item">
+        <span class="record-label">Course:</span>
+        <span class="record-value">${studentRecord.course || 'Not specified'}</span>
+      </div>
+      
+      <div class="record-item">
+        <span class="record-label">Monthly Fee:</span>
+        <span class="record-value">Rs. ${monthlyFee}</span>
+      </div>
+      
+      <div class="record-item">
+        <span class="record-label">Unpaid Months:</span>
+        <span class="record-value">${unpaidMonths.length}</span>
+      </div>
+      
+      <div class="record-item">
+        <span class="record-label">Total Due:</span>
+        <span class="record-value">Rs. ${unpaidMonths.reduce((sum, month) => sum + month.amount, 0)}</span>
+      </div>
+      
+      <div class="record-item">
+        <span class="record-label">Current Status:</span>
+        <span class="record-value">
+          <span class="status-badge status-${currentStatus}">${currentStatus.toUpperCase()}</span>
+        </span>
+      </div>
+      
+      <div class="button-group">
+        <button onclick="payMonthlyFee('${containerId}')" class="button" ${unpaidMonths.length === 0 ? 'disabled style="opacity: 0.7;"' : ''}>
+          <i class="fas fa-credit-card"></i> ${unpaidMonths.length === 0 ? 'All Fees Paid' : 'Pay Monthly Fee'}
+        </button>
+      </div>
+  `;
+  
+  // Show payment history if available
+  html += `
+      <div class="payment-history">
+        <h4><i class="fas fa-history"></i> Payment History</h4>
+        <div id="payment-history-list-${containerId}">
+  `;
+  
+  if (!studentRecord || !studentRecord.fee_payments || studentRecord.fee_payments.length === 0) {
+    html += '<p>No payment history found.</p>';
+  } else {
+    // Sort payments by date (newest first)
+    studentRecord.fee_payments.sort((a, b) => new Date(b.date) - new Date(a.date));
+    
+    studentRecord.fee_payments.forEach(payment => {
+      const paymentDate = new Date(payment.date).toLocaleDateString();
+      const paymentMonth = new Date(payment.date).toLocaleString('default', { month: 'long', year: 'numeric' });
+      
+      html += `
+        <div class="payment-item">
+          <div>
+            <div class="payment-month">${paymentMonth}</div>
+            <div class="payment-date">Paid on: ${paymentDate}</div>
+          </div>
+          <div class="payment-amount">Rs. ${payment.amount}</div>
+          <button class="download-receipt" onclick="downloadReceipt(${index}, '${payment.date}', '${payment.amount}', '${paymentMonth}')">
+            <i class="fas fa-download"></i> Receipt
+          </button>
+        </div>
+      `;
+    });
+  }
+  
+  html += `
+        </div>
+      </div>
+    </div>
+  `;
+  
+  feeSection.innerHTML = html;
+  
+  // Update the status ribbon and badge in the main card
+  updatePaymentStatusUI(containerId, index, currentStatus);
+}
+
+// Function to update UI with status
+function updatePaymentStatusUI(containerId, index, status) {
+  // Update the status ribbon
+  const statusRibbon = document.querySelector(`#${containerId}`).closest('.application-card').querySelector('.status-ribbon');
+  if (statusRibbon) {
+    statusRibbon.textContent = status.toUpperCase();
+    statusRibbon.className = `status-ribbon ${status}`;
+  }
+  
+  // Update the status badge
+  const statusBadge = document.querySelector(`#${containerId}`).closest('.application-card').querySelector('.status-badge');
+  if (statusBadge) {
+    statusBadge.textContent = status.toUpperCase();
+    // In the updatePaymentStatusUI function, update the status logic
+// Update the status badge with proper class names
+statusBadge.className = `status-badge status-${status === 'paid' ? 'approved' : 
+                         status === 'pending' ? 'pending' : 'rejected'}`;
+// Also update the checkRecord function to use the new status logic
+}
+  
+  // Disable the pay button if paid
+  const payButton = document.querySelector(`#${containerId}`).querySelector('button');
+  if (payButton && status === 'paid') {
+    payButton.disabled = true;
+    payButton.innerHTML = '<i class="fas fa-credit-card"></i> Fee Paid for This Month';
+    payButton.style.opacity = '0.7';
+  }
+}
+
+// Function to open payment modal
+function payMonthlyFee(containerId) {
+  const index = parseInt(containerId.split('-')[1]);
+  const studentRecord = window.currentStudentRecords[index];
+  
+  if (!studentRecord) return;
+  
+  // Calculate unpaid months
+  const unpaidMonths = calculateUnpaidMonths(studentRecord);
+  
+  // Store the container ID and student record for later use
+  document.getElementById('fee-payment-modal').setAttribute('data-container-id', containerId);
+  document.getElementById('fee-payment-modal').setAttribute('data-student-index', index);
+  
+  // Clear and populate month list
+  const monthList = document.getElementById('month-list');
+  monthList.innerHTML = '';
+  
+  unpaidMonths.forEach((monthData, i) => {
+    const monthName = new Date(monthData.year, monthData.month, 1).toLocaleString('default', { month: 'long', year: 'numeric' });
+    
+    const monthItem = document.createElement('div');
+    monthItem.className = 'month-item';
+    monthItem.innerHTML = `
+      <input type="checkbox" id="month-${i}" value="${monthData.month},${monthData.year}" onchange="updateTotalAmount()">
+      <label for="month-${i}">
+        <span class="month-name">${monthName}</span>
+        <span class="month-amount">Rs. ${monthData.amount}</span>
+      </label>
+    `;
+    monthList.appendChild(monthItem);
+  });
+  
+  // Reset payment methods
+  document.getElementById('modal-payment-methods').style.display = 'none';
+  document.getElementById('modal-payment-details').style.display = 'none';
+  document.querySelectorAll('input[name="payment-method"]').forEach(radio => radio.checked = false);
+  document.getElementById('modal-confirm-btn').disabled = true;
+  
+  // Update total amount
+  updateTotalAmount();
+  
+  // Show modal
+  document.getElementById('fee-payment-modal').style.display = 'flex';
+}
+
+// Function to update total amount in modal - UPDATE THIS FUNCTION
+function updateTotalAmount() {
+  const selectedMonths = document.querySelectorAll('#month-list input:checked');
+  let totalAmount = 0;
+  
+  const containerId = document.getElementById('fee-payment-modal').getAttribute('data-container-id');
+  const index = parseInt(containerId.split('-')[1]);
+  const studentRecord = window.currentStudentRecords[index];
+  
+  // Get course-specific monthly fee
+  const monthlyFee = FEE_CONFIG.getMonthlyFee(studentRecord.course);
+  
+  selectedMonths.forEach(month => {
+    totalAmount += monthlyFee;
+  });
+  
+  document.getElementById('modal-total-amount').textContent = `Rs. ${totalAmount}`;
+  
+  // Show payment methods if months are selected
+  if (selectedMonths.length > 0) {
+    document.getElementById('modal-payment-methods').style.display = 'block';
+    document.getElementById('modal-confirm-btn').disabled = false;
+  } else {
+    document.getElementById('modal-payment-methods').style.display = 'none';
+    document.getElementById('modal-confirm-btn').disabled = true;
+  }
+}
+
+
+// Function to close modal
+function closeModal() {
+  document.getElementById('fee-payment-modal').style.display = 'none';
+}
+
+// Function to process fee payment
+async function processFeePayment() {
+  try {
+    const containerId = document.getElementById('fee-payment-modal').getAttribute('data-container-id');
+    const index = parseInt(document.getElementById('fee-payment-modal').getAttribute('data-student-index'));
+    const cnic = document.getElementById('cnic').value.trim();
+    
+    // Get selected months
+    const selectedMonths = Array.from(document.querySelectorAll('#month-list input:checked')).map(input => {
+      const [month, year] = input.value.split(',').map(Number);
+      return { month, year };
+    });
+    
+    if (selectedMonths.length === 0) {
+      showAlert('Please select at least one month to pay.', 'error');
+      return;
+    }
+    
+    // Get selected payment method
+    const paymentMethod = document.querySelector('input[name="payment-method"]:checked');
+    if (!paymentMethod) {
+      showAlert('Please select a payment method.', 'error');
+      return;
+    }
+    
+    // Get ALL student data for this CNIC
+    const { data: studentsData, error: fetchError } = await client
+      .from('students')
+      .select('*')
+      .eq('cnic', cnic);
+    
+    if (fetchError || !studentsData || studentsData.length === 0) {
+      throw new Error('Is CNIC number se koi record nahin mila. Apna CNIC dobara check karein ya support se raabta karein.');
+    }
+    
+    // Get the specific student record we're paying for
+    const studentData = studentsData[index];
+    if (!studentData) {
+      throw new Error('Student record nahin mila');
+    }
+    
+    // Get course-specific monthly fee
+    const monthlyFee = FEE_CONFIG.getMonthlyFee(studentData.course);
+    
+    // Generate PSOID for this payment - FIXED with await
+    let psoid;
+    try {
+      psoid = await generatePSOID();
+    } catch (error) {
+      console.error('Error generating PSOID:', error);
+      // Fallback PSOID
+      psoid = 'PSID-' + Math.floor(1000 + Math.random() * 9000);
+    }
+    
+    // Prepare payment data for each selected month
+    const paymentData = selectedMonths.map(monthData => ({
+      date: new Date().toISOString(),
+      amount: monthlyFee,
+      month: monthData.month,
+      year: monthData.year,
+      method: paymentMethod.value,
+      status: 'completed',
+      psoid: psoid  // PSOID ko payment record mein bhi save karein
+    }));
+    
+    // Update ONLY the specific student record with new payments
+    const updatedPayments = studentData.fee_payments || [];
+    updatedPayments.push(...paymentData);
+    
+    // Check if student already has a PSOID
+    const studentPsoid = studentData.psoid || psoid;
+    
+    const { error: updateError } = await client
+      .from('students')
+      .update({ 
+        fee_payments: updatedPayments,
+        psoid: studentPsoid  // Student record mein PSOID save/update karein
+      })
+      .eq('cnic', cnic)
+      .eq('id', studentData.id);
+    
+    if (updateError) {
+      console.error('Supabase update error:', updateError);
+      throw new Error('Failed to update payment record');
+    }
+    
+    // Show success message with PSOID
+    showAlert(`Payment processed successfully! Your PSOID: ${psoid}`, 'success');
+    
+    // Close modal
+    closeModal();
+    
+    // Refresh the student data
+    const { data: refreshedData } = await client
+      .from('students')
+      .select('*')
+      .eq('cnic', cnic);
+    
+    if (refreshedData) {
+      window.currentStudentRecords = refreshedData;
+      
+      // Refresh fee information for this specific record
+      const unpaidMonths = calculateUnpaidMonths(refreshedData[index]);
+      displayFeeInformation(unpaidMonths, containerId);
+    }
+    
+  } catch (error) {
+    console.error('Payment processing error:', error);
+    showAlert(error.message || 'Error processing payment. Please try again.', 'error');
+  }
+}
+
+function setupPaymentMethodListeners() {
+  const radios = document.querySelectorAll('input[name="payment-method"]');
+  const paymentDetails = document.getElementById('modal-payment-details');
+  const paymentSteps = document.getElementById('modal-payment-steps');
+  const instructions = document.getElementById('modal-instructions');
+  const note = document.getElementById('modal-note');
+  const psidValue = document.getElementById('modal-psid-value');
+  
+  radios.forEach(radio => {
+    radio.addEventListener('change', async () => {
+      const method = radio.value;
+
+      if (bankAccounts[method]) {
+        const bankDetails = paymentDetails.querySelector('.bank-details');
+        
+        if (bankDetails) {
+          bankDetails.innerHTML = `
+            <h4><i class="fas fa-landmark"></i> ${bankAccounts[method].name}</h4>
+            <p><strong>Account Name:</strong> ${bankAccounts[method].accountName}</p>
+            <p><strong>Account Number:</strong> ${bankAccounts[method].accountNumber}</p>
+            ${bankAccounts[method].iban ? `<p><strong>IBAN:</strong> ${bankAccounts[method].iban}</p>` : ''}
+            ${bankAccounts[method].branch ? `<p><strong>Branch:</strong> ${bankAccounts[method].branch}</p>` : ''}
+          `;
+        }
+
+        // Update instructions
+        if (instructions) {
+          instructions.innerHTML = '';
+          bankAccounts[method].instructions.forEach(step => {
+            instructions.innerHTML += `<li>${step}</li>`;
+          });
+        }
+
+        // Update note
+        if (note) {
+          note.textContent = bankAccounts[method].note;
+        }
+        
+        // Generate and set PSOID - FIXED with await
+        try {
+          const psoid = await generatePSOID();
+          psidValue.textContent = psoid;
+        } catch (error) {
+          console.error('Error generating PSOID:', error);
+          // Fallback PSOID
+          const fallbackPsoid = 'PSID-' + Math.floor(1000 + Math.random() * 9000);
+          psidValue.textContent = fallbackPsoid;
+        }
+
+        // Show details
+        paymentDetails.style.display = 'block';
+        paymentSteps.style.display = 'block';
+      }
+    });
+  });
+}
+
+// Functi
+
+// Function to download receipt as PDF - FIXED
+function downloadReceipt(studentIndex, paymentDate, amount, month) {
+  const studentRecord = window.currentStudentRecords[studentIndex];
+  if (!studentRecord) return;
+  
+  // Generate a receipt ID
+  const receiptId = 'RCPT-' + Math.floor(10000 + Math.random() * 90000);
+  
+  // Create a receipt HTML template
+  const receiptHTML = `
+    <div id="receipt-template" style="font-family: 'Inter', sans-serif; padding: 30px; max-width: 500px; margin: 0 auto; background: white; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
+      <div style="text-align: center; margin-bottom: 20px;">
+            <img class="feelogo" src="data:image/png;base64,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" alt="Logo">
+
+        <h3 style=" margin-bottom: 5px; color: black; ">Fee Receipt</h3>
+        <p style="color: #64748B; margin: 0;">Payment Confirmation</p>
+      </div>
+      
+      <div style="border: 2px solid #E2E8F0; border-radius: 10px; padding: 20px; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+          <div>
+            <p style="font-weight: bold; margin: 0; color: #64748B;">Receipt No:</p>
+            <p style="margin: 5px 0 0; font-size: 18px; font-weight: bold;">${receiptId}</p>
+          </div>
+          <div style="text-align: right;">
+            <p style="font-weight: bold; margin: 0; color: #64748B;">Date:</p>
+            <p style="margin: 5px 0 0;">${new Date().toLocaleDateString()}</p>
+          </div>
+        </div>
+        
+        <div style="border-top: 1px dashed #E2E8F0; padding-top: 15px;">
+          <div style="margin-bottom: 10px;">
+            <p style="font-weight: bold; margin: 0; color: #64748B;">Student Name:</p>
+            <p style="margin: 5px 0 0; font-size: 18px;">${studentRecord.name || 'N/A'}</p>
+          </div>
+          
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <div>
+              <p style="font-weight: bold; margin: 0; color: #64748B;">CNIC:</p>
+              <p style="margin: 5px 0 0;">${studentRecord.cnic || 'N/A'}</p>
+            </div>
+            <div>
+              <p style="font-weight: bold; margin: 0; color: #64748B;">Course:</p>
+              <p style="margin: 5px 0 0;">${studentRecord.course || 'N/A'}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div style="border: 2px solid #E2E8F0; border-radius: 10px; padding: 20px; margin-bottom: 20px;">
+        <h3 style="color: #6C63FF; margin-top: 0; border-bottom: 1px solid #E2E8F0; padding-bottom: 10px;">Payment Details</h3>
+        
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+          <p style="margin: 0; font-weight: bold;">Month:</p>
+          <p style="margin: 0;">${month}</p>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+          <p style="margin: 0; font-weight: bold;">Payment Date:</p>
+          <p style="margin: 0;">${new Date(paymentDate).toLocaleDateString()}</p>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+          <p style="margin: 0; font-weight: bold;">Amount:</p>
+          <p style="margin: 0; font-weight: bold; color: #42E2B8;">Rs. ${amount}</p>
+        </div>
+        
+        <div style="border-top: 1px dashed #E2E8F0; padding-top: 10px; margin-top: 10px;">
+          <div style="display: flex; justify-content: space-between;">
+            <p style="margin: 0; font-weight: bold;">Status:</p>
+            <p style="margin: 0; color: #42E2B8; font-weight: bold;">PAID</p>
+          </div>
+        </div>
+      </div>
+      
+      <div style="text-align: center; color: #64748B; font-size: 14px;">
+        <p style="margin: 0;">This is an computer generated receipt. No signature is required.</p>
+        <p style="margin: 5px 0 0;">Thank you for your payment!</p>
+      </div>
+    </div>
+  `;
+  
+  // Create a temporary element to hold the receipt
+  const tempElement = document.createElement('div');
+  tempElement.innerHTML = receiptHTML;
+  document.body.appendChild(tempElement);
+  
+  // Use html2canvas to capture the receipt as an image
+  html2canvas(tempElement.querySelector('#receipt-template')).then(canvas => {
+    // Remove the temporary element
+    document.body.removeChild(tempElement);
+    
+    // Convert canvas to image data
+    const imgData = canvas.toDataURL('image/png');
+    
+    // Create PDF using jsPDF
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF('p', 'mm', 'a4');
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = pdf.internal.pageSize.getHeight();
+    const imgWidth = canvas.width;
+    const imgHeight = canvas.height;
+    const ratio = Math.min((pdfWidth - 20) / imgWidth, (pdfHeight - 20) / imgHeight);
+    const imgX = (pdfWidth - imgWidth * ratio) / 2;
+    const imgY = 10;
+    
+    pdf.addImage(imgData, 'PNG', imgX, imgY, imgWidth * ratio, imgHeight * ratio);
+    
+    // Generate file name
+    const fileName = `Fee_Receipt_${studentRecord.name.replace(/\s+/g, '_')}_${month.replace(/\s+/g, '_')}.pdf`;
+    
+    // Download the PDF
+    pdf.save(fileName);
+    
+    showAlert('Receipt downloaded successfully!', 'success');
+  });
+}
+
+// Existing function to handle record display
+async function checkRecord() {
+  const cnic = document.getElementById('cnic').value.trim();
+  const resultBox = document.getElementById('result');
+  const errorBox = document.getElementById('error');
+  const loading = document.getElementById('loading');
+  const resultsContainer = document.getElementById('resultsContainer');
+
+  resultBox.style.display = 'none';
+  errorBox.style.display = 'none';
+  errorBox.textContent = '';
+  loading.style.display = 'flex';
+  resultsContainer.style.display = 'none';
+
+  if (!cnic) {
+    errorBox.textContent = 'Please enter your CNIC.';
+    errorBox.style.display = 'block';
+    loading.style.display = 'none';
+    return;
+  }
+
+  // Basic CNIC validation (13 digits or 3-8 digits for testing)
+  if (!/^\d{13}$/.test(cnic) && !/^\d{3,8}$/.test(cnic)) {
+    errorBox.textContent = 'Please enter either: \n- A valid 13-digit CNIC (without dashes) \n- Or 3-8 digits for testing';
+    errorBox.style.display = 'block';
+    loading.style.display = 'none';
+    return;
+  }
+
+  try {
+    const { data, error } = await client.from('students').select('*').eq('cnic', cnic);
+    loading.style.display = 'none';
+
+    if (error || !data || data.length === 0) throw new Error('Is CNIC number se koi record nahin mila. Apna CNIC dobara check karein ya support se raabta karein.');
+
+    // Store current student records for later reference
+    window.currentStudentRecords = data;
+    
+    let htmlContent = '<div class="application-grid">';
+    data.forEach((record, index) => {
+      const profileImageUrl = record.profile_image || 'https://via.placeholder.com/100?text=No+Image';
+      // In the checkRecord function, ensure this line is correct:
+const currentStatus = checkCurrentPaymentStatus(record);;
+      const unpaidMonths = calculateUnpaidMonths(record);
+      const feeContainerId = `fee-${index}`;
+
+      htmlContent += `
+        <div class="application-card">
+          <div class="status-ribbon ${currentStatus}">${currentStatus.toUpperCase()}</div>
+          <h3>Application Details ${data.length > 1 ? `#${index + 1}` : ''}</h3>
+          <img src="${profileImageUrl}" alt="Profile Photo" class="student-photo" />
+          
+          <div class="record-item">
+            <span class="record-label">Full Name:</span>
+            <span class="record-value">${record.name || 'Not provided'}</span>
+          </div>
+          <div class="record-item">
+            <span class="record-label">Branch:</span>
+            <span class="record-value">${record.branch || 'Not provided'}</span>
+          </div>
+          <div class="record-item">
+            <span class="record-label">Phone:</span>
+            <span class="record-value">${record.phone || 'Not provided'}</span>
+          </div>
+          <div class="record-item">
+            <span class="record-label">Course:</span>
+            <span class="record-value">${record.course || 'Not provided'}</span>
+          </div>
+          <div class="record-item">
+            <span class="record-label">Applied On:</span>
+            <span class="record-value">${new Date(record.created_at).toLocaleString()}</span>
+          </div>
+          <div class="record-item">
+            <span class="record-label">Status:</span>
+            <span class="record-value">
+              <span class="status-badge status-${currentStatus === 'paid' ? 'approved' : 'pending'}">${currentStatus.toUpperCase()}</span>
+            </span>
+          </div>
+
+          <!-- Fee Section -->
+          <div id="${feeContainerId}"></div>
+        </div>
+      `;
+    });
+    
+    htmlContent += '</div>';
+
+    resultBox.innerHTML = htmlContent;
+    resultBox.style.display = 'block';
+    resultsContainer.style.display = 'block';
+
+    // Calculate and display fee information for each record
+    data.forEach((record, index) => {
+      const unpaidMonths = calculateUnpaidMonths(record);
+      displayFeeInformation(unpaidMonths, `fee-${index}`);
+    });
+    
+  } catch (error) {
+    errorBox.textContent = error.message;
+    errorBox.style.display = 'block';
+    resultBox.style.display = 'none';
+    loading.style.display = 'none';
+  }
+}
+
+function togglePsidDisplay(psidId) {
+  const psidBox = document.getElementById(psidId);
+  const toggleBtn = psidBox.previousElementSibling;
+
+  // Check if PSOID box is currently visible
+  if (psidBox.style.display === 'none') {
+    psidBox.style.display = 'block';
+    toggleBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Payment Reference (PSOID)';
+  } else {
+    psidBox.style.display = 'none';
+    toggleBtn.innerHTML = '<i class="fas fa-eye"></i> Show Payment Reference (PSOID)';
+  }
+}
+
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    showAlert('PSOID copied to clipboard!', 'success');
+  }).catch(err => {
+    showAlert('Failed to copy PSOID', 'error');
+  });
+}
+
+function showAlert(message, type = 'error') {
+  const alertBox = document.createElement('div');
+  alertBox.className = `alert-${type}`;
+  alertBox.style.position = 'fixed';
+  alertBox.style.bottom = '20px';
+  alertBox.style.right = '20px';
+  alertBox.style.padding = '16px 24px';
+  alertBox.style.borderRadius = 'var(--radius-sm)';
+  alertBox.style.background = type === 'error' ? 'var(--danger)' : 'var(--success)';
+  alertBox.style.color = 'white';
+  alertBox.style.boxShadow = 'var(--shadow)';
+  alertBox.style.zIndex = '1000';
+  alertBox.style.display = 'flex';
+  alertBox.style.alignItems = 'center';
+  alertBox.style.gap = '10px';
+  alertBox.style.animation = 'fadeIn 0.3s ease';
+  
+  const icon = type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+  alertBox.innerHTML = `<i class="${icon}"></i> ${message}`;
+  
+  document.body.appendChild(alertBox);
+  
+  setTimeout(() => {
+    alertBox.style.animation = 'fadeOut 0.3s ease';
+    setTimeout(() => alertBox.remove(), 300);
+  }, 5000);
+}
+
+// Initialize payment method listeners when page loads
+document.addEventListener('DOMContentLoaded', function() {
+  setupPaymentMethodListeners();
+  
+  // Add some animations
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(20px); }
+    }
+  `;
+  document.head.appendChild(style);
+});
+</script>
+</body>
+</html>
